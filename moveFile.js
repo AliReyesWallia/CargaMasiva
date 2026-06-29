@@ -8,8 +8,8 @@ const moveFile = async({path, contentDirectoryName}) => {
     
     for(const file of files){
         if(file.isFile()){
-            const {name, path} = file;
-            await rename(path,join(newPath, name));
+            const {name, parentPath} = file;
+            await rename(join(parentPath, name),join(newPath, name));
         }
     }
     
